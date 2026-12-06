@@ -1,0 +1,8 @@
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">NIM (10 digit)</label><input class="form-control" name="nim" value="{{ old('nim',$mahasiswa->nim) }}" maxlength="10" required></div>
+<div class="col-md-6"><label class="form-label">Nama Lengkap</label><input class="form-control" name="nama_lengkap" value="{{ old('nama_lengkap',$mahasiswa->nama_lengkap) }}" required maxlength="100"></div>
+<div class="col-md-6"><label class="form-label">Program Studi</label><select class="form-select" name="program_studi" required><option value="">Pilih program studi</option>@foreach(['Informatika','Sistem Informasi','Teknik Komputer'] as $prodi)<option value="{{ $prodi }}" @selected(old('program_studi',$mahasiswa->program_studi)===$prodi)>{{ $prodi }}</option>@endforeach</select></div>
+<div class="col-md-6"><label class="form-label">Angkatan</label><input class="form-control" type="number" name="angkatan" min="2018" max="{{ date('Y') }}" value="{{ old('angkatan',$mahasiswa->angkatan) }}" required></div>
+<div class="col-12"><label class="form-label">Catatan / Bio</label><textarea class="form-control" rows="3" name="catatan" maxlength="1000">{{ old('catatan',$mahasiswa->catatan) }}</textarea><div class="muted small mt-1">Teks ditampilkan dengan escaping Blade untuk mencegah XSS.</div></div>
+<div class="col-12"><label class="form-label">Foto Profil (JPG/PNG, maks. 2 MB)</label><input class="form-control" type="file" name="foto" accept=".jpg,.jpeg,.png,image/jpeg,image/png">@if($mahasiswa->foto)<div class="mt-2"><img src="{{ asset('storage/'.$mahasiswa->foto) }}" class="avatar" style="width:80px;height:80px" alt="Foto saat ini"><span class="muted small ms-2">Foto saat ini</span></div>@endif</div>
+</div>
